@@ -87,6 +87,8 @@ backgrounds and the soft foreground are new.
 These also set the `:terminal` colors inside Neovim. The tables below are
 generated from `lua/kasumi/palette.lua` by `scripts/build-extras.lua`.
 
+<!-- palette:start -->
+
 | Index | Name       | Color                                     |
 | ----- | ---------- | ----------------------------------------- |
 | 0     | black      | ![black](assets/swatches/040406.svg)      |
@@ -120,6 +122,8 @@ generated from `lua/kasumi/palette.lua` by `scripts/build-extras.lua`.
 | foreground_muted | ![foreground_muted](assets/swatches/818783.svg) | grey          |
 | border           | ![border](assets/swatches/1e1d24.svg)           | charcoal      |
 
+<!-- palette:end -->
+
 ## Extras
 
 The `extras` folder has the same colors for other tools. Each file starts with
@@ -130,9 +134,16 @@ a comment that says where to copy it and what to add to your config.
 | [Ghostty](https://ghostty.org)                            | `extras/ghostty/kasumi`                                     |
 | [WezTerm](https://wezterm.org)                            | `extras/wezterm/kasumi.toml` or `extras/wezterm/kasumi.lua` |
 | [tmux](https://github.com/tmux/tmux)                      | `extras/tmux/kasumi.tmux`                                   |
+| [git](https://git-scm.com)                                | `extras/git/.gitconfig`                                     |
 | [eza](https://github.com/eza-community/eza) in zsh        | `extras/zsh/kasumi-eza.zsh`                                 |
 | [powerlevel10k](https://github.com/romkatv/powerlevel10k) | `extras/zsh/kasumi-p10k.zsh`                                |
 | zsh-syntax-highlighting and zsh-autosuggestions           | `extras/zsh/kasumi-syntax.zsh`                              |
+
+The git file is not sourced like the others. Copy its sections into your
+`~/.gitconfig`. It colors `git status`, `git branch`, `git diff` and the
+`git log --decorate` labels. git can only name the 16 terminal colors, which
+follow your terminal palette and can't give kasumi's exact shades, so the file
+uses hex and needs a truecolor terminal.
 
 The powerlevel10k file sets the prompt colors, but not the git segment. The
 default `~/.p10k.zsh` hardcodes those colors in `my_git_formatter`, so edit that
@@ -140,10 +151,14 @@ function by hand. In `~/.p10k.zsh`, replace the colors in the first block of
 `my_git_formatter`, the one commented `green foreground`, with these. The
 `.gitconfig` color settings don't affect the prompt.
 
+<!-- p10k:start -->
+
 ```zsh
 local clean='%F{#babca7}' modified='%F{#9cbeba}'
 local untracked='%F{#cac1c7}' conflicted='%F{#dbaeaf}'
 ```
+
+<!-- p10k:end -->
 
 The same lines are in the comment at the top of `extras/zsh/kasumi-p10k.zsh`.
 
