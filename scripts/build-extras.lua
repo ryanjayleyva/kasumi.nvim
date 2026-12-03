@@ -17,6 +17,7 @@ local shared = require('extras.shared')
 local targets = {
 	'extras.wezterm',
 	'extras.ghostty',
+	'extras.rex',
 	'extras.zsh',
 	'extras.tmux',
 	'extras.git',
@@ -40,7 +41,11 @@ local stale_files = {}
 for _, dir in ipairs(generated_dirs) do
 	for name, kind in vim.fs.dir(shared.repo_root .. '/' .. dir) do
 		local path = dir .. '/' .. name
-		if kind == 'file' and name:match('%.svg$') and not generated_files[path] then
+		if
+			kind == 'file'
+			and name:match('%.svg$')
+			and not generated_files[path]
+		then
 			table.insert(stale_files, path)
 		end
 	end
