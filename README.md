@@ -132,6 +132,7 @@ a comment that says where to copy it and what to add to your config.
 | Tool                                                      | File                                                        |
 | --------------------------------------------------------- | ----------------------------------------------------------- |
 | [Ghostty](https://ghostty.org)                            | `extras/ghostty/kasumi`                                     |
+| [Rex](https://www.superlogical.com/updates/public-testing-beginning) | `extras/rex/kasumi`                                |
 | [WezTerm](https://wezterm.org)                            | `extras/wezterm/kasumi.toml` or `extras/wezterm/kasumi.lua` |
 | [tmux](https://github.com/tmux/tmux)                      | `extras/tmux/kasumi.tmux`                                   |
 | [git](https://git-scm.com)                                | `extras/git/.gitconfig`                                     |
@@ -162,8 +163,8 @@ local untracked='%F{#cac1c7}' conflicted='%F{#dbaeaf}'
 
 The same lines are in the comment at the top of `extras/zsh/kasumi-p10k.zsh`.
 
-[Rex](https://www.superlogical.com/updates/public-testing-beginning) can import
-the Ghostty file, so import `extras/ghostty/kasumi` there to use kasumi.
+[Rex](https://www.superlogical.com/updates/public-testing-beginning) uses the
+same format as Ghostty, so import `extras/rex/kasumi` there to use kasumi.
 
 ## Contributing
 
