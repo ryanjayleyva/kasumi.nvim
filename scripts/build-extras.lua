@@ -19,6 +19,7 @@ local targets = {
 	'extras.ghostty',
 	'extras.zsh',
 	'extras.tmux',
+	'extras.git',
 	'extras.readme',
 }
 
