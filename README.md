@@ -11,8 +11,8 @@ sages and greys on a near-black background.
 - Plugin highlights for gitsigns, nvim-cmp, telescope,
   nvim-treesitter-context, nvim-dap, neotest, mason, kulala and vim-dadbod-ui
 - The 16 terminal colors set inside Neovim, so `:terminal` matches the theme
-- Matching themes for Ghostty, WezTerm, tmux, eza, powerlevel10k and zsh syntax
-  highlighting, in [extras](#extras)
+- Matching themes for Ghostty, WezTerm, tmux, git, delta, eza, powerlevel10k and
+  zsh syntax highlighting, in [extras](#extras)
 
 ## Installation
 
@@ -136,6 +136,7 @@ a comment that says where to copy it and what to add to your config.
 | [WezTerm](https://wezterm.org)                            | `extras/wezterm/kasumi.toml` or `extras/wezterm/kasumi.lua` |
 | [tmux](https://github.com/tmux/tmux)                      | `extras/tmux/kasumi.tmux`                                   |
 | [git](https://git-scm.com)                                | `extras/git/.gitconfig`                                     |
+| [delta](https://github.com/dandavison/delta)              | `extras/delta/kasumi.gitconfig`                             |
 | [eza](https://github.com/eza-community/eza) in zsh        | `extras/zsh/kasumi-eza.zsh`                                 |
 | [powerlevel10k](https://github.com/romkatv/powerlevel10k) | `extras/zsh/kasumi-p10k.zsh`                                |
 | zsh-syntax-highlighting and zsh-autosuggestions           | `extras/zsh/kasumi-syntax.zsh`                              |
@@ -145,6 +146,20 @@ The git file is not sourced like the others. Copy its sections into your
 `git log --decorate` labels. git can only name the 16 terminal colors, which
 follow your terminal palette and can't give kasumi's exact shades, so the file
 uses hex and needs a truecolor terminal.
+
+The delta file is also a gitconfig, but it is separate from the git colors so
+you can use either one. Include it from your `~/.gitconfig`, where it sets delta
+as the git pager and styles it with the palette's backgrounds and the same
+added, removed and hunk colors as above:
+
+```ini
+[include]
+	path = ~/.config/delta/kasumi.gitconfig
+```
+
+It highlights code with delta's `ansi` theme, which uses your terminal's 16
+colors, so it needs the kasumi theme in your terminal, and a truecolor terminal
+for the exact hex.
 
 The powerlevel10k file sets the prompt colors, but not the git segment. The
 default `~/.p10k.zsh` hardcodes those colors in `my_git_formatter`, so edit that
