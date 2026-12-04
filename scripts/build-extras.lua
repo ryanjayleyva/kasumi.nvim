@@ -21,6 +21,7 @@ local targets = {
 	'extras.zsh',
 	'extras.tmux',
 	'extras.git',
+	'extras.delta',
 	'extras.readme',
 }
 
