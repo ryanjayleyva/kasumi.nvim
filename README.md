@@ -11,8 +11,8 @@ sages and greys on a near-black background.
 - Plugin highlights for gitsigns, nvim-cmp, telescope,
   nvim-treesitter-context, nvim-dap, neotest, mason, kulala and vim-dadbod-ui
 - The 16 terminal colors set inside Neovim, so `:terminal` matches the theme
-- Matching themes for Ghostty, WezTerm, tmux, git, delta, eza, powerlevel10k and
-  zsh syntax highlighting, in [extras](#extras)
+- Matching themes for Ghostty, WezTerm, tmux, git, delta, fzf, eza,
+  powerlevel10k and zsh syntax highlighting, in [extras](#extras)
 
 ## Installation
 
@@ -137,6 +137,7 @@ a comment that says where to copy it and what to add to your config.
 | [tmux](https://github.com/tmux/tmux)                      | `extras/tmux/kasumi.tmux`                                   |
 | [git](https://git-scm.com)                                | `extras/git/.gitconfig`                                     |
 | [delta](https://github.com/dandavison/delta)              | `extras/delta/kasumi.gitconfig`                             |
+| [fzf](https://github.com/junegunn/fzf) in zsh             | `extras/fzf/kasumi.zsh`                                     |
 | [eza](https://github.com/eza-community/eza) in zsh        | `extras/zsh/kasumi-eza.zsh`                                 |
 | [powerlevel10k](https://github.com/romkatv/powerlevel10k) | `extras/zsh/kasumi-p10k.zsh`                                |
 | zsh-syntax-highlighting and zsh-autosuggestions           | `extras/zsh/kasumi-syntax.zsh`                              |
@@ -160,6 +161,14 @@ added, removed and hunk colors as above:
 It highlights code with delta's `ansi` theme, which uses your terminal's 16
 colors, so it needs the kasumi theme in your terminal, and a truecolor terminal
 for the exact hex.
+
+The fzf file sets `FZF_DEFAULT_OPTS` with the same layout options and a kasumi
+color for every part of the picker. Source it from your `~/.zshrc`, after any
+other `FZF_DEFAULT_OPTS` you set, since it appends to the variable:
+
+```zsh
+source ~/.config/fzf/kasumi.zsh
+```
 
 The powerlevel10k file sets the prompt colors, but not the git segment. The
 default `~/.p10k.zsh` hardcodes those colors in `my_git_formatter`, so edit that
