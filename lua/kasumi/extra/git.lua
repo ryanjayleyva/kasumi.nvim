@@ -1,6 +1,6 @@
 -- git: color settings to paste into ~/.gitconfig
-local shared = require('extras.shared')
-local palette = shared.palette
+local shared = require('kasumi.extra.util')
+local colors = shared.colors
 
 -- git only knows the 16 terminal color names, which follow the terminal palette
 -- and cannot reach lavender or peach exactly, so every color is a quoted hex.
@@ -18,48 +18,48 @@ local sections = {
 	{
 		'color "status"',
 		{
-			{ 'header', palette.foreground_muted },
-			{ 'added', palette.sage },
-			{ 'updated', palette.sage },
-			{ 'changed', palette.aqua },
-			{ 'untracked', palette.lavender },
-			{ 'branch', palette.lavender },
-			{ 'nobranch', palette.rose },
-			{ 'unmerged', palette.rose },
+			{ 'header', colors.foreground_muted },
+			{ 'added', colors.sage },
+			{ 'updated', colors.sage },
+			{ 'changed', colors.aqua },
+			{ 'untracked', colors.lavender },
+			{ 'branch', colors.lavender },
+			{ 'nobranch', colors.rose },
+			{ 'unmerged', colors.rose },
 		},
 	},
 	{
 		'color "branch"',
 		{
-			{ 'current', palette.sage },
-			{ 'local', palette.lavender },
-			{ 'remote', palette.aqua },
-			{ 'upstream', palette.mauve },
-			{ 'plain', palette.cream },
+			{ 'current', colors.sage },
+			{ 'local', colors.lavender },
+			{ 'remote', colors.aqua },
+			{ 'upstream', colors.mauve },
+			{ 'plain', colors.cream },
 		},
 	},
 	{
 		'color "diff"',
 		{
-			{ 'meta', palette.foreground_muted },
-			{ 'frag', palette.mauve },
-			{ 'func', palette.lavender },
-			{ 'old', palette.rose },
-			{ 'new', palette.sage },
-			{ 'commit', palette.peach },
+			{ 'meta', colors.foreground_muted },
+			{ 'frag', colors.mauve },
+			{ 'func', colors.lavender },
+			{ 'old', colors.rose },
+			{ 'new', colors.sage },
+			{ 'commit', colors.peach },
 			-- Dark text on a rose block, as the Neovim inline diff does
-			{ 'whitespace', palette.background .. '" "' .. palette.rose },
+			{ 'whitespace', colors.background .. '" "' .. colors.rose },
 		},
 	},
 	{
 		'color "decorate"',
 		{
-			{ 'HEAD', palette.sage },
-			{ 'branch', palette.lavender },
-			{ 'remoteBranch', palette.aqua },
-			{ 'tag', palette.peach },
-			{ 'stash', palette.mauve },
-			{ 'grafted', palette.foreground_muted },
+			{ 'HEAD', colors.sage },
+			{ 'branch', colors.lavender },
+			{ 'remoteBranch', colors.aqua },
+			{ 'tag', colors.peach },
+			{ 'stash', colors.mauve },
+			{ 'grafted', colors.foreground_muted },
 		},
 	},
 }

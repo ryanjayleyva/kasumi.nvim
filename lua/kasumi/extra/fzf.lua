@@ -1,6 +1,6 @@
 -- fzf: FZF_DEFAULT_OPTS colors in kasumi colors
-local shared = require('extras.shared')
-local palette = shared.palette
+local shared = require('kasumi.extra.util')
+local colors = shared.colors
 
 -- Every color is a palette color. Roles follow the Telescope highlights so the
 -- picker looks the same in the shell and in Neovim: aqua marks the matched
@@ -15,23 +15,23 @@ local options = {
 	'--border=none',
 }
 
-local colors = {
-	{ 'bg+', palette.background_selection },
-	{ 'bg', palette.background },
-	{ 'border', palette.border },
-	{ 'fg', palette.foreground },
-	{ 'gutter', palette.background },
-	{ 'header', palette.rose },
-	{ 'hl+', palette.aqua },
-	{ 'hl', palette.aqua },
-	{ 'info', palette.foreground_muted },
-	{ 'marker', palette.rose },
-	{ 'pointer', palette.rose },
-	{ 'prompt', palette.rose },
-	{ 'query', palette.foreground, 'regular' },
-	{ 'scrollbar', palette.background_selection },
-	{ 'separator', palette.background_selection },
-	{ 'spinner', palette.rose },
+local fzf_colors = {
+	{ 'bg+', colors.background_selection },
+	{ 'bg', colors.background },
+	{ 'border', colors.border },
+	{ 'fg', colors.foreground },
+	{ 'gutter', colors.background },
+	{ 'header', colors.rose },
+	{ 'hl+', colors.aqua },
+	{ 'hl', colors.aqua },
+	{ 'info', colors.foreground_muted },
+	{ 'marker', colors.rose },
+	{ 'pointer', colors.rose },
+	{ 'prompt', colors.rose },
+	{ 'query', colors.foreground, 'regular' },
+	{ 'scrollbar', colors.background_selection },
+	{ 'separator', colors.background_selection },
+	{ 'spinner', colors.rose },
 }
 
 local function build_fzf()
@@ -47,7 +47,7 @@ local function build_fzf()
 	for _, option in ipairs(options) do
 		table.insert(lines, ('  %s \\'):format(option))
 	end
-	for _, color in ipairs(colors) do
+	for _, color in ipairs(fzf_colors) do
 		local suffix = color[3] and (':' .. color[3]) or ''
 		table.insert(
 			lines,

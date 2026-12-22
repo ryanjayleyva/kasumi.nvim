@@ -1,40 +1,40 @@
 -- WezTerm: a Lua module and a TOML color scheme
-local shared = require('extras.shared')
-local palette = shared.palette
+local shared = require('kasumi.extra.util')
+local colors = shared.colors
 local theme = shared.theme
 
 -- Entries 1-8 are the normal colors, 9-16 the bright ones
 local ansi_colors = { unpack(shared.terminal_colors, 1, 8) }
 local bright_colors = { unpack(shared.terminal_colors, 9, 16) }
 
-local tab_bar_background = palette.background_panel
+local tab_bar_background = colors.background_panel
 
 -- Tab bar states, in the order they are written
 local tab_styles = {
 	{
 		name = 'active_tab',
-		background = palette.rose,
-		foreground = palette.background,
+		background = colors.rose,
+		foreground = colors.background,
 	},
 	{
 		name = 'inactive_tab',
-		background = palette.background_panel,
-		foreground = palette.foreground_muted,
+		background = colors.background_panel,
+		foreground = colors.foreground_muted,
 	},
 	{
 		name = 'inactive_tab_hover',
-		background = palette.background_subtle,
-		foreground = palette.foreground,
+		background = colors.background_subtle,
+		foreground = colors.foreground,
 	},
 	{
 		name = 'new_tab',
-		background = palette.background_panel,
-		foreground = palette.foreground_muted,
+		background = colors.background_panel,
+		foreground = colors.foreground_muted,
 	},
 	{
 		name = 'new_tab_hover',
-		background = palette.background_subtle,
-		foreground = palette.foreground,
+		background = colors.background_subtle,
+		foreground = colors.foreground,
 	},
 }
 
