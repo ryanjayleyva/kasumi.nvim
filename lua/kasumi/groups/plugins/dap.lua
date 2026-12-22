@@ -1,24 +1,24 @@
 -- nvim-dap and nvim-dap-ui highlight groups
 local M = {}
 
-function M.get(palette)
+function M.get(c)
 	return {
 		-- nvim-dap draws the stopped line with debugPC, which is empty by default
-		{ 'debugPC', { bg = palette.background_selection } },
+		debugPC = { bg = c.background_selection },
 
 		-- Sign groups. nvim-dap does not use them until a sign definition
 		-- sets texthl, for example vim.fn.sign_define('DapBreakpoint', {
 		-- texthl = 'DapBreakpoint' })
-		{ 'DapBreakpoint', { fg = palette.rose } },
-		{ 'DapBreakpointCondition', { fg = palette.peach } },
-		{ 'DapBreakpointRejected', { fg = palette.foreground_muted } },
-		{ 'DapLogPoint', { fg = palette.aqua } },
-		{ 'DapStopped', { fg = palette.jade } },
+		DapBreakpoint = { fg = c.rose },
+		DapBreakpointCondition = { fg = c.peach },
+		DapBreakpointRejected = { fg = c.foreground_muted },
+		DapLogPoint = { fg = c.aqua },
+		DapStopped = { fg = c.jade },
 
 		-- Same as the other floating windows
-		{ 'DapUIFloatBorder', { link = 'FloatBorder' } },
+		DapUIFloatBorder = { link = 'FloatBorder' },
 		-- The stop button is rose, as a destructive action
-		{ 'DapUIStop', { fg = palette.rose } },
+		DapUIStop = { fg = c.rose },
 	}
 end
 
