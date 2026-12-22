@@ -1,6 +1,6 @@
 -- tmux: one config file, written from a template
-local shared = require('extras.shared')
-local palette = shared.palette
+local shared = require('kasumi.extra.util')
+local colors = shared.colors
 
 -- tmux uses #{...}, %Y and @ itself, so palette colors are marked with {{name}}
 local template = [[
@@ -50,7 +50,7 @@ local function build_tmux_config()
 			if name == 'generated_note' then
 				return shared.generated_note
 			end
-			return assert(palette[name], 'palette.lua has no color named ' .. name)
+			return assert(colors[name], 'colors.lua has no color named ' .. name)
 		end)
 	)
 end

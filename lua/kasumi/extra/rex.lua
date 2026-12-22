@@ -1,6 +1,6 @@
 -- Rex: the Ghostty theme body under a Rex header, since Rex reads the same format
-local shared = require('extras.shared')
-local ghostty = require('extras.ghostty')['extras/ghostty/kasumi']
+local shared = require('kasumi.extra.util')
+local ghostty = require('kasumi.extra.ghostty')['extras/ghostty/kasumi']
 
 -- Everything from the first palette line on is identical to the Ghostty theme
 local body = ghostty:match('palette = .*$')

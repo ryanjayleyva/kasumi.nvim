@@ -1,6 +1,6 @@
 -- delta: a gitconfig that sets up delta as the git pager, in kasumi colors
-local shared = require('extras.shared')
-local palette = shared.palette
+local shared = require('kasumi.extra.util')
+local colors = shared.colors
 
 -- Every color is a palette color, so delta matches the git, Neovim and
 -- terminal extras. Roles follow extras/git: sage is added, rose is removed,
@@ -40,38 +40,38 @@ local sections = {
 			{ 'navigate', 'true' },
 			{ 'line-numbers', 'true' },
 
-			{ 'minus-style', syntax_on(palette.background_subtle) },
-			{ 'minus-non-emph-style', syntax_on(palette.background_subtle) },
-			{ 'minus-emph-style', syntax_on(palette.background_selection) },
+			{ 'minus-style', syntax_on(colors.background_subtle) },
+			{ 'minus-non-emph-style', syntax_on(colors.background_subtle) },
+			{ 'minus-emph-style', syntax_on(colors.background_selection) },
 			{
 				'minus-empty-line-marker-style',
-				syntax_on(palette.background_subtle),
+				syntax_on(colors.background_subtle),
 			},
-			{ 'line-numbers-minus-style', palette.rose },
+			{ 'line-numbers-minus-style', colors.rose },
 
-			{ 'plus-style', syntax_on(palette.background_subtle) },
-			{ 'plus-non-emph-style', syntax_on(palette.background_subtle) },
-			{ 'plus-emph-style', syntax_on(palette.background_selection) },
+			{ 'plus-style', syntax_on(colors.background_subtle) },
+			{ 'plus-non-emph-style', syntax_on(colors.background_subtle) },
+			{ 'plus-emph-style', syntax_on(colors.background_selection) },
 			{
 				'plus-empty-line-marker-style',
-				syntax_on(palette.background_subtle),
+				syntax_on(colors.background_subtle),
 			},
-			{ 'line-numbers-plus-style', palette.sage },
+			{ 'line-numbers-plus-style', colors.sage },
 
-			{ 'line-numbers-zero-style', palette.foreground_muted },
-			{ 'line-numbers-left-style', palette.border },
-			{ 'line-numbers-right-style', palette.border },
+			{ 'line-numbers-zero-style', colors.foreground_muted },
+			{ 'line-numbers-left-style', colors.border },
+			{ 'line-numbers-right-style', colors.border },
 
-			{ 'commit-decoration-style', palette.peach },
-			{ 'commit-style', palette.peach },
-			{ 'file-style', palette.lavender },
-			{ 'file-decoration-style', palette.border .. ' ul' },
+			{ 'commit-decoration-style', colors.peach },
+			{ 'commit-style', colors.peach },
+			{ 'file-style', colors.lavender },
+			{ 'file-decoration-style', colors.border .. ' ul' },
 			{ 'hunk-header-style', 'file line-number syntax' },
-			{ 'hunk-header-file-style', palette.lavender },
-			{ 'hunk-header-line-number-style', palette.mauve },
+			{ 'hunk-header-file-style', colors.lavender },
+			{ 'hunk-header-line-number-style', colors.mauve },
 			{
 				'hunk-header-decoration-style',
-				palette.border .. ' box',
+				colors.border .. ' box',
 			},
 		},
 	},

@@ -1,6 +1,6 @@
 -- zsh: eza colors and zsh-syntax-highlighting colors
-local shared = require('extras.shared')
-local palette = shared.palette
+local shared = require('kasumi.extra.util')
+local colors = shared.colors
 
 -- Every eza field this theme sets, in the order they are written. Each entry is
 -- the key, its description from eza_colors(5), the color, and an optional style.
@@ -12,104 +12,104 @@ local palette = shared.palette
 -- Sn, Su, Sr, St, Sl.
 local eza_fields = {
 	-- Permission bits: read is peach, write is rose, execute is sage
-	{ 'ur', 'User-read permission bit', palette.peach },
-	{ 'uw', 'User-write permission bit', palette.rose },
-	{ 'ux', 'User-execute permission bit for regular files', palette.sage },
-	{ 'ue', 'User-execute permission bit for other file kinds', palette.sage },
-	{ 'gr', 'Group-read permission bit', palette.peach },
-	{ 'gw', 'Group-write permission bit', palette.rose },
-	{ 'gx', 'Group-execute permission bit', palette.sage },
-	{ 'tr', 'Others-read permission bit', palette.peach },
-	{ 'tw', 'Others-write permission bit', palette.rose },
-	{ 'tx', 'Others-execute permission bit', palette.sage },
-	{ 'su', 'Setuid, setgid and sticky bits for files', palette.mauve },
+	{ 'ur', 'User-read permission bit', colors.peach },
+	{ 'uw', 'User-write permission bit', colors.rose },
+	{ 'ux', 'User-execute permission bit for regular files', colors.sage },
+	{ 'ue', 'User-execute permission bit for other file kinds', colors.sage },
+	{ 'gr', 'Group-read permission bit', colors.peach },
+	{ 'gw', 'Group-write permission bit', colors.rose },
+	{ 'gx', 'Group-execute permission bit', colors.sage },
+	{ 'tr', 'Others-read permission bit', colors.peach },
+	{ 'tw', 'Others-write permission bit', colors.rose },
+	{ 'tx', 'Others-execute permission bit', colors.sage },
+	{ 'su', 'Setuid, setgid and sticky bits for files', colors.mauve },
 	{
 		'sf',
 		'Setuid, setgid and sticky bits for other file kinds',
-		palette.mauve,
+		colors.mauve,
 	},
-	{ 'oc', 'Permissions displayed as octal', palette.foreground_soft },
-	{ 'xa', 'Extended attribute indicator', palette.foreground_muted },
+	{ 'oc', 'Permissions displayed as octal', colors.foreground_soft },
+	{ 'xa', 'Extended attribute indicator', colors.foreground_muted },
 
 	-- File size, the number sets nb, nk, nm, ng and nt, the unit sets ub, uk, um, ug and ut
-	{ 'sn', 'Numbers of a file size', palette.peach },
-	{ 'sb', 'Units of a file size', palette.foreground_soft },
-	{ 'df', "A device's major ID", palette.foreground_soft },
-	{ 'ds', "A device's minor ID", palette.foreground_soft },
+	{ 'sn', 'Numbers of a file size', colors.peach },
+	{ 'sb', 'Units of a file size', colors.foreground_soft },
+	{ 'df', "A device's major ID", colors.foreground_soft },
+	{ 'ds', "A device's minor ID", colors.foreground_soft },
 
 	-- Owner, group and link count
-	{ 'uu', 'A user that is you', palette.mauve },
-	{ 'uR', 'A user that is root', palette.rose },
-	{ 'un', 'A user that is someone else', palette.foreground_soft },
-	{ 'gu', 'A group that you belong to', palette.mauve },
-	{ 'gR', 'A group related to root', palette.rose },
-	{ 'gn', 'A group you are not a member of', palette.foreground_soft },
-	{ 'lc', 'Number of hard links', palette.foreground_soft },
+	{ 'uu', 'A user that is you', colors.mauve },
+	{ 'uR', 'A user that is root', colors.rose },
+	{ 'un', 'A user that is someone else', colors.foreground_soft },
+	{ 'gu', 'A group that you belong to', colors.mauve },
+	{ 'gR', 'A group related to root', colors.rose },
+	{ 'gn', 'A group you are not a member of', colors.foreground_soft },
+	{ 'lc', 'Number of hard links', colors.foreground_soft },
 	{
 		'lm',
 		'Number of hard links for a regular file with at least two',
-		palette.peach,
+		colors.peach,
 	},
 
 	-- Git: new is lavender, modified is aqua, deleted is rose. Jade is left out because
 	-- it is the most saturated color and looks off next to the rest
-	{ 'ga', 'New flag in Git', palette.lavender },
-	{ 'gm', 'Modified flag in Git', palette.aqua },
-	{ 'gd', 'Deleted flag in Git', palette.rose },
-	{ 'gv', 'Renamed flag in Git', palette.mauve },
-	{ 'gt', 'Modified metadata flag in Git', palette.mist },
-	{ 'gi', 'Ignored flag in Git', palette.foreground_muted },
-	{ 'gc', 'Conflicted flag in Git', palette.peach },
-	{ 'Gm', 'Main branch of repo', palette.aqua },
-	{ 'Go', 'Other branch of repo', palette.mauve },
-	{ 'Gc', 'Clean branch of repo', palette.lavender },
-	{ 'Gd', 'Dirty branch of repo', palette.peach },
+	{ 'ga', 'New flag in Git', colors.lavender },
+	{ 'gm', 'Modified flag in Git', colors.aqua },
+	{ 'gd', 'Deleted flag in Git', colors.rose },
+	{ 'gv', 'Renamed flag in Git', colors.mauve },
+	{ 'gt', 'Modified metadata flag in Git', colors.mist },
+	{ 'gi', 'Ignored flag in Git', colors.foreground_muted },
+	{ 'gc', 'Conflicted flag in Git', colors.peach },
+	{ 'Gm', 'Main branch of repo', colors.aqua },
+	{ 'Go', 'Other branch of repo', colors.mauve },
+	{ 'Gc', 'Clean branch of repo', colors.lavender },
+	{ 'Gd', 'Dirty branch of repo', colors.peach },
 
 	-- Table chrome
 	{
 		'xx',
 		'Punctuation, including many background UI elements',
-		palette.foreground_muted,
+		colors.foreground_muted,
 	},
-	{ 'hd', 'Header row of a table', palette.foreground_soft, '4' },
-	{ 'da', "A file's date", palette.foreground_soft },
-	{ 'in', "A file's inode number", palette.foreground_soft },
-	{ 'bl', "A file's number of blocks", palette.foreground_soft },
+	{ 'hd', 'Header row of a table', colors.foreground_soft, '4' },
+	{ 'da', "A file's date", colors.foreground_soft },
+	{ 'in', "A file's inode number", colors.foreground_soft },
+	{ 'bl', "A file's number of blocks", colors.foreground_soft },
 
 	-- File kinds
-	{ 'di', 'Directories', palette.lavender },
-	{ 'ex', 'Executable files', palette.aqua },
-	{ 'fi', 'Regular files', palette.foreground },
-	{ 'ln', 'Symlinks', palette.mist },
-	{ 'lp', 'Path of a symlink', palette.lavender },
-	{ 'or', 'Symlinks with no target', palette.rose },
-	{ 'cc', 'Escaped character in a filename', palette.lavender },
-	{ 'pi', 'Named pipes', palette.lavender },
-	{ 'so', 'Sockets', palette.lavender },
-	{ 'bd', 'Block devices', palette.lavender },
-	{ 'cd', 'Character devices', palette.lavender },
-	{ 'sp', 'Special files', palette.lavender },
-	{ 'mp', 'Mount point', palette.mist },
+	{ 'di', 'Directories', colors.lavender },
+	{ 'ex', 'Executable files', colors.aqua },
+	{ 'fi', 'Regular files', colors.foreground },
+	{ 'ln', 'Symlinks', colors.mist },
+	{ 'lp', 'Path of a symlink', colors.lavender },
+	{ 'or', 'Symlinks with no target', colors.rose },
+	{ 'cc', 'Escaped character in a filename', colors.lavender },
+	{ 'pi', 'Named pipes', colors.lavender },
+	{ 'so', 'Sockets', colors.lavender },
+	{ 'bd', 'Block devices', colors.lavender },
+	{ 'cd', 'Character devices', colors.lavender },
+	{ 'sp', 'Special files', colors.lavender },
+	{ 'mp', 'Mount point', colors.mist },
 
 	-- Regular files by type
-	{ 'sc', 'Source code', palette.foreground },
-	{ 'bu', 'Files used to build a project, like a Makefile', palette.rose_light },
-	{ 'do', 'Documents, like office suite documents or PDFs', palette.cream },
-	{ 'im', 'Images', palette.mauve },
-	{ 'vi', 'Videos', palette.mauve },
-	{ 'mu', 'Lossy music', palette.mauve },
-	{ 'lo', 'Lossless music', palette.mauve },
-	{ 'cr', 'Cryptography files, like a key or certificate', palette.rose },
-	{ 'co', 'Compressed files', palette.blush },
+	{ 'sc', 'Source code', colors.foreground },
+	{ 'bu', 'Files used to build a project, like a Makefile', colors.rose_light },
+	{ 'do', 'Documents, like office suite documents or PDFs', colors.cream },
+	{ 'im', 'Images', colors.mauve },
+	{ 'vi', 'Videos', colors.mauve },
+	{ 'mu', 'Lossy music', colors.mauve },
+	{ 'lo', 'Lossless music', colors.mauve },
+	{ 'cr', 'Cryptography files, like a key or certificate', colors.rose },
+	{ 'co', 'Compressed files', colors.blush },
 	{
 		'tm',
 		"Temporary files, like a text editor's backup",
-		palette.foreground_muted,
+		colors.foreground_muted,
 	},
 	{
 		'cm',
 		'Compilation artifacts, like a Java class file',
-		palette.foreground_muted,
+		colors.foreground_muted,
 	},
 }
 
@@ -152,15 +152,15 @@ end
 
 -- Short names the highlight styles use below
 local syntax_colors = {
-	{ 'foreground', palette.foreground },
-	{ 'muted', palette.foreground_muted },
-	{ 'rose', palette.rose },
-	{ 'sage', palette.sage },
-	{ 'blush', palette.blush },
-	{ 'aqua', palette.aqua },
-	{ 'mauve', palette.mauve },
-	{ 'peach', palette.peach },
-	{ 'lavender', palette.lavender },
+	{ 'foreground', colors.foreground },
+	{ 'muted', colors.foreground_muted },
+	{ 'rose', colors.rose },
+	{ 'sage', colors.sage },
+	{ 'blush', colors.blush },
+	{ 'aqua', colors.aqua },
+	{ 'mauve', colors.mauve },
+	{ 'peach', colors.peach },
+	{ 'lavender', colors.lavender },
 }
 
 -- Highlight styles, grouped as they are written. A blank line separates each
@@ -279,14 +279,14 @@ end
 
 -- Short names the powerlevel10k settings use below
 local p10k_colors = {
-	{ 'foreground', palette.foreground },
-	{ 'muted', palette.foreground_muted },
-	{ 'rose', palette.rose },
-	{ 'sage', palette.sage },
-	{ 'aqua', palette.aqua },
-	{ 'mauve', palette.mauve },
-	{ 'peach', palette.peach },
-	{ 'lavender', palette.lavender },
+	{ 'foreground', colors.foreground },
+	{ 'muted', colors.foreground_muted },
+	{ 'rose', colors.rose },
+	{ 'sage', colors.sage },
+	{ 'aqua', colors.aqua },
+	{ 'mauve', colors.mauve },
+	{ 'peach', colors.peach },
+	{ 'lavender', colors.lavender },
 }
 
 -- Each entry is a color followed by the powerlevel10k variables that use it.
@@ -347,8 +347,16 @@ local function build_p10k()
 		'# my_git_formatter, which hardcodes its own colors, so the VCS lines below do not',
 		'# change it. To match, replace the colors in the first block of my_git_formatter',
 		'# in ~/.p10k.zsh, the one commented "green foreground", with:',
-		'#   ' .. shared.p10k_git_formatter_lines[1],
-		'#   ' .. shared.p10k_git_formatter_lines[2],
+		"#   local clean='%F{"
+			.. colors.sage
+			.. "}' modified='%F{"
+			.. colors.aqua
+			.. "}'",
+		"#   local untracked='%F{"
+			.. colors.lavender
+			.. "}' conflicted='%F{"
+			.. colors.rose
+			.. "}'",
 		'',
 		'# Exact hex colors, with the nearest color as a fallback without truecolor',
 		'[[ $COLORTERM == (truecolor|24bit) ]] || zmodload zsh/nearcolor 2>/dev/null',
