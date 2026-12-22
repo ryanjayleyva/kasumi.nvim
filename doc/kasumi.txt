@@ -1,0 +1,204 @@
+*kasumi.txt*  A muted dark colorscheme for Neovim
+
+==============================================================================
+CONTENTS                                                     *kasumi-contents*
+
+  1. Introduction ............................................ |kasumi|
+ 2. Installation ............................................ |kasumi-install|
+  3. Usage ................................................... |kasumi-usage|
+ 4. Options ................................................. |kasumi-options|
+  5. Hooks ................................................... |kasumi-hooks|
+  6. Colors .................................................. |kasumi-colors|
+  7. Plugin groups ........................................... |kasumi-groups|
+  8. Extras .................................................. |kasumi-extras|
+  9. Health check ............................................ |kasumi-health|
+
+==============================================================================
+1. INTRODUCTION                                                       *kasumi*
+
+kasumi.nvim is a dark colorscheme with a soft, low contrast palette. It sets
+'termguicolors', sets 'background' to "dark", and defines editor, syntax and
+plugin highlight groups plus the 16 terminal colors. Matching themes for
+other tools are listed in |kasumi-extras|.
+
+Requires Neovim 0.10 or newer. On older versions |kasumi-load| warns and
+does nothing.
+
+==============================================================================
+2. INSTALLATION                                               *kasumi-install*
+
+lazy.nvim: >lua
+    {
+      'ryanjayleyva/kasumi.nvim',
+      lazy = false,
+      priority = 1000,
+      opts = { transparent = false },
+      config = function(_, opts)
+        require('kasumi').setup(opts)
+        vim.cmd.colorscheme('kasumi')
+      end,
+    }
+<
+Any plugin manager works, as the colorscheme is found on the 'runtimepath'.
+Everything is loaded lazily: nothing is required until the colorscheme is
+applied.
+
+==============================================================================
+3. USAGE                                                        *kasumi-usage*
+
+Apply the colorscheme: >vim
+    :colorscheme kasumi
+<
+Options given to |kasumi.setup()| are kept, so a bare `:colorscheme kasumi`
+honors them. Calling `setup()` before the colorscheme is applied is optional.
+
+                                                              *kasumi.setup()*
+require('kasumi').setup([{options}])
+    Merge {options} into the current options and validate them (see
+    |kasumi-options|). Invalid options raise an error. When kasumi is already
+    the active colorscheme it is reloaded so the new options take effect.
+
+                                                               *kasumi-load*
+require('kasumi').load()
+    Apply the colorscheme. This is what `:colorscheme kasumi` calls. It
+    clears existing highlights, sets 'background' and 'termguicolors', sets
+    |g:colors_name| to "kasumi", defines every highlight group and sets
+    `g:terminal_color_0` to `g:terminal_color_15`.
+
+==============================================================================
+4. OPTIONS                                                    *kasumi-options*
+
+Defaults: >lua
+    require('kasumi').setup({
+      transparent = false,
+      on_colors = function(colors) end,
+      on_highlights = function(groups, colors) end,
+    })
+<
+                                                       *kasumi-transparent*
+transparent ~
+    Type: boolean, default `false`.
+    Use the terminal background instead of painting the editor background.
+    Normal and EndOfBuffer use NONE. Other groups, including floating
+    windows and the treesitter-context window, keep their backgrounds.
+
+                                                         *kasumi-on_colors*
+on_colors ~
+    Type: function, default does nothing. See |kasumi-hooks|.
+
+                                                    *kasumi-on_highlights*
+on_highlights ~
+    Type: function, default does nothing. See |kasumi-hooks|.
+
+==============================================================================
+5. HOOKS                                                        *kasumi-hooks*
+
+Both hooks change their argument in place. Return values are ignored. Neither
+hook can alter the colors shipped with kasumi: `on_colors` receives a copy.
+
+on_colors({colors})                                      *kasumi-on_colors()*
+    Called first, before any group is built. Change fields of {colors} to
+    retint the palette. Every group derived from a field follows the change,
+    and so do the terminal colors. Example: >lua
+    require('kasumi').setup({
+      on_colors = function(colors)
+        colors.background = '#101010'
+        colors.border = colors.grey
+      end,
+    })
+<
+on_highlights({groups}, {colors})                   *kasumi-on_highlights()*
+    Called last, after every group is built. {groups} maps a group name to a
+    |nvim_set_hl()| definition table. Add, replace or delete entries.
+    {colors} has the values after `on_colors` ran. Example: >lua
+    require('kasumi').setup({
+      on_highlights = function(groups, colors)
+        groups.Comment = { fg = colors.foreground_muted, italic = true }
+        groups.CursorLine = { bg = colors.background_selection }
+        groups.TelescopeBorder = { link = 'FloatBorder' }
+        groups.Todo = nil
+      end,
+    })
+<
+==============================================================================
+6. COLORS                                                      *kasumi-colors*
+
+The {colors} table passed to the hooks has these fields, all `#rrggbb`
+strings.
+
+Hues ~
+    rose, rose_light, sage, blush, aqua, mauve, jade, cream, peach, mist,
+    lavender
+
+ANSI-only and neutral colors ~
+    black, grey, charcoal, sage_light, silver
+
+Editor roles ~
+    background            main editor background
+    background_panel      statusline and sidebars
+    background_popup      floating windows and menus
+    background_subtle     subtle highlights such as the cursor line
+    background_selection  visual selection
+    foreground            main text
+    foreground_soft       inlay hints and code lens
+    foreground_muted      comments and inactive text
+    border                window borders and separators
+
+terminal ~
+    List of the 16 ANSI colors. Entry n becomes `g:terminal_color_{n-1}`.
+
+Prefer role fields over hues in hooks: a role such as `background_popup`
+carries a meaning, a hue only a color.
+
+==============================================================================
+7. PLUGIN GROUPS                                               *kasumi-groups*
+
+Highlight groups are defined for the editor (|highlight-groups|), Vim syntax,
+and Treesitter. Groups for these plugins are defined whether or not the
+plugin is installed:
+
+    gitsigns.nvim         nvim-cmp (including CmpItemKind and its Icon links)
+    telescope.nvim        nvim-treesitter-context
+    nvim-dap              neotest
+    mason.nvim            kulala.nvim
+    vim-dadbod-ui
+
+Each group name is defined by exactly one module. To change a plugin group,
+use |kasumi-on_highlights()|. Use `:Inspect` or `:hi {group}` to find the name
+of the group under the cursor.
+
+==============================================================================
+8. EXTRAS                                                      *kasumi-extras*
+
+Matching themes for other tools are committed under `extras/` in the
+repository: delta, fzf, ghostty, git, rex, tmux, wezterm and zsh (eza,
+syntax highlighting and powerlevel10k). Copy or source the file for your
+tool, see the README for per-tool steps.
+
+The files are generated from the palette and must not be edited by hand.
+Extras always use the default options, so `setup()` hooks never change them.
+To regenerate, from the repository root: >sh
+    make extras
+<
+Equivalent to: >sh
+    nvim --headless -u NONE --cmd 'set rtp^=.' \
+      -c "lua require('kasumi.extra').build()" -c qa
+<
+To check that the committed files are current (exits with an error and lists
+the stale files if not): >sh
+    make extras-check
+<
+Contributors: after changing `lua/kasumi/colors.lua` run `make extras`, and
+commit the result with the change.
+
+==============================================================================
+9. HEALTH CHECK                                                *kasumi-health*
+
+>vim
+    :checkhealth kasumi
+<
+Reports problems with the setup: a Neovim older than 0.10, 'termguicolors'
+off, and whether kasumi is the active colorscheme.
+
+==============================================================================
+vim:tw=78:ts=8:ft=help:norl:
