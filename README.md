@@ -3,10 +3,7 @@
 A Neovim colorscheme written in Lua, with a muted palette of dusty pinks,
 sages and greys on a near-black background.
 
-<img
-  src="assets/kasumi-preview-astro-css-rust-go.webp"
-  alt="kasumi.nvim in Astro, CSS, Rust and Go"
->
+![kasumi.nvim in Astro, CSS, Rust and Go][preview]
 
 ## Features
 
@@ -252,3 +249,4 @@ Released under the [Apache License 2.0](LICENSE).
 [fzf]: https://github.com/junegunn/fzf
 [eza]: https://github.com/eza-community/eza
 [powerlevel10k]: https://github.com/romkatv/powerlevel10k
+[preview]: assets/kasumi-preview-astro-css-rust-go.webp
