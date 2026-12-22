@@ -1,8 +1,9 @@
+local config = require('kasumi.config')
+
 local M = {}
 
-local highlight_modules = { 'highlights', 'syntax', 'plugins' }
-
-M.options = { transparent = false }
+---@type kasumi.Config
+M.options = config.defaults
 
 -- Groups from the previous colorscheme stay unless they are cleared
 local function reset_highlights()
@@ -12,30 +13,9 @@ local function reset_highlights()
 	end
 end
 
-local function collect_highlight_groups(palette)
-	local groups = {}
-	for _, module_name in ipairs(highlight_modules) do
-		local module = require('kasumi.' .. module_name)
-		vim.list_extend(groups, module.get(palette, M.options))
-	end
-	return groups
-end
-
-local function apply_highlight_groups(groups)
-	for _, group in ipairs(groups) do
-		local name, definition = group[1], group[2]
-		vim.api.nvim_set_hl(0, name, definition)
-	end
-end
-
-local function set_terminal_colors(colors)
-	for index, color in ipairs(colors) do
-		vim.g['terminal_color_' .. (index - 1)] = color
-	end
-end
-
+---@param user_options? kasumi.Config
 function M.setup(user_options)
-	M.options = vim.tbl_deep_extend('force', M.options, user_options or {})
+	M.options = config.extend(M.options, user_options)
 	-- Options apply on load, so reload when the colorscheme is already active
 	if vim.g.colors_name == 'kasumi' then
 		M.load()
@@ -43,13 +23,23 @@ function M.setup(user_options)
 end
 
 function M.load()
+	if vim.fn.has('nvim-0.10') == 0 then
+		vim.notify('kasumi.nvim requires Neovim 0.10+', vim.log.levels.WARN)
+		return
+	end
+
 	reset_highlights()
+	vim.o.background = 'dark'
 	vim.o.termguicolors = true
 	vim.g.colors_name = 'kasumi'
 
-	local palette = require('kasumi.palette')
-	apply_highlight_groups(collect_highlight_groups(palette))
-	set_terminal_colors(palette.terminal_colors)
+	local colors, groups = require('kasumi.theme').setup(M.options)
+	for name, definition in pairs(groups) do
+		vim.api.nvim_set_hl(0, name, definition)
+	end
+	for index, color in ipairs(colors.terminal) do
+		vim.g['terminal_color_' .. (index - 1)] = color
+	end
 end
 
 return M
