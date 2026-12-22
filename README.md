@@ -169,15 +169,15 @@ These also set the `:terminal` colors inside Neovim. They are defined in
 The `extras` folder has the same colors for other tools. Each file starts with
 a comment that says where to copy it and what to add to your config.
 
-- [Ghostty]: `extras/ghostty/kasumi`
-- [Rex]: `extras/rex/kasumi`
-- [WezTerm]: `extras/wezterm/kasumi.toml` or `extras/wezterm/kasumi.lua`
-- [tmux]: `extras/tmux/kasumi.tmux`
-- [git]: `extras/git/.gitconfig`
-- [delta]: `extras/delta/kasumi.gitconfig`
-- [fzf] in zsh: `extras/fzf/kasumi.zsh`
-- [eza] in zsh: `extras/zsh/kasumi-eza.zsh`
-- [powerlevel10k]: `extras/zsh/kasumi-p10k.zsh`
+- [Ghostty][]: `extras/ghostty/kasumi`
+- [Rex][]: `extras/rex/kasumi`
+- [WezTerm][]: `extras/wezterm/kasumi.toml` or `extras/wezterm/kasumi.lua`
+- [tmux][]: `extras/tmux/kasumi.tmux`
+- [git][]: `extras/git/.gitconfig`
+- [delta][]: `extras/delta/kasumi.gitconfig`
+- [fzf][] in zsh: `extras/fzf/kasumi.zsh`
+- [eza][] in zsh: `extras/zsh/kasumi-eza.zsh`
+- [powerlevel10k][]: `extras/zsh/kasumi-p10k.zsh`
 - zsh-syntax-highlighting and zsh-autosuggestions:
   `extras/zsh/kasumi-syntax.zsh`
 
@@ -194,7 +194,7 @@ added, removed and hunk colors as above:
 
 ```ini
 [include]
-	path = ~/.config/delta/kasumi.gitconfig
+  path = ~/.config/delta/kasumi.gitconfig
 ```
 
 It highlights code with delta's `ansi` theme, which uses your terminal's 16
